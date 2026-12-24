@@ -76,9 +76,11 @@
       We do not collect, store, sell, or share your name, email address, phone number, contacts, location, photos, payment details, or advertising identifiers.
     </p>
 
-    <h2>2. Multiplayer ("Fight a Friend")</h2>
+    <h2>2. Online Matches</h2>
     <p>
-      When you choose to play a private match with a friend using a 4-character room code, the game opens a temporary encrypted WebSocket (<code>wss://</code>) connection through a Cloudflare Workers relay solely to forward real-time ragdoll physics states and control inputs between the two devices in the room.
+      You can play online against a friend, using a 4-character room code, or against a random opponent.
+      In both cases the game opens a temporary encrypted WebSocket (<code>wss://</code>) connection through a Cloudflare Workers relay solely to pair the two devices and to forward real-time ragdoll physics states, control inputs, and taunts between them.
+      Taunts are picked from a short fixed list, so players cannot send each other their own text, voice, or pictures, and neither player is shown who the other one is.
       This traffic is held in memory only for the duration of the match, is discarded when a player disconnects, and is not logged or permanently stored.
       Cloudflare processes basic network connection metadata required to route traffic under
       <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">Cloudflare's Privacy Policy</a>.
