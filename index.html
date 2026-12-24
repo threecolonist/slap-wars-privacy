@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy - Slap Wars</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f2b28;
+      --card: #163a36;
+      --text: #f3ead9;
+      --muted: #c2b8a5;
+      --accent: #e0a526;
+      --border: #26544e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 2.25rem;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.9rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+    h2 {
+      margin-top: 1.75rem;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+    p, li { color: var(--text); }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    code {
+      background: #0d2321;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    a { color: #f6c963; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for Slap Wars</h1>
+    <p class="meta">
+      <strong>Developer:</strong> Three Colonist<br />
+      <strong>Package ID:</strong> <code>com.slapwars.app</code><br />
+      <strong>Effective Date:</strong> December 24, 2026
+    </p>
+
+    <p>
+      This Privacy Policy explains how <strong>Slap Wars</strong> handles information when you install and play the game.
+    </p>
+
+    <h2>1. Information We Do Not Collect</h2>
+    <p>
+      Slap Wars does not require user accounts, does not show ads, and does not include analytics or tracking SDKs.
+      We do not collect, store, sell, or share your name, email address, phone number, contacts, location, photos, payment details, or advertising identifiers.
+    </p>
+
+    <h2>2. Multiplayer ("Fight a Friend")</h2>
+    <p>
+      When you choose to play a private match with a friend using a 4-character room code, the game opens a temporary encrypted WebSocket (<code>wss://</code>) connection through a Cloudflare Workers relay solely to forward real-time ragdoll physics states and control inputs between the two devices in the room.
+      This traffic is held in memory only for the duration of the match, is discarded when a player disconnects, and is not logged or permanently stored.
+      Cloudflare processes basic network connection metadata required to route traffic under
+      <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">Cloudflare's Privacy Policy</a>.
+    </p>
+
+    <h2>3. Device Sensors and Local Data</h2>
+    <p>
+      Motion and tilt sensor readings are processed locally on your device solely to move your character during gameplay and are never transmitted or saved.
+      Any basic local preferences (such as tilt sensitivity) remain on your device until you clear the app's data or uninstall Slap Wars.
+    </p>
+
+    <h2>4. Children's Privacy</h2>
+    <p>
+      Slap Wars is not directed at children under 13 (or the applicable age of digital consent in your region) and does not knowingly collect personal information from children.
+      If you believe personal information has been inadvertently provided, please contact us so we can address it promptly.
+    </p>
+
+    <h2>5. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy as the game evolves.
+      Any updates will be posted on this page with an updated effective date.
+    </p>
+
+    <h2>6. Contact Us</h2>
+    <p>
+      If you have questions about this Privacy Policy, contact:
+      <a href="mailto:colonistx@gmail.com">colonistx@gmail.com</a>
+    </p>
+  </main>
+</body>
+</html>
