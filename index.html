@@ -72,39 +72,93 @@
 
     <h2>1. Information We Do Not Collect</h2>
     <p>
-      Slap Wars does not require user accounts, does not show ads, and does not include analytics or tracking SDKs.
-      We do not collect, store, sell, or share your name, email address, phone number, contacts, location, photos, payment details, or advertising identifiers.
+      You can play Slap Wars without an account. The game does not show ads and does not include analytics or tracking SDKs.
+      We do not store your real name, email address, phone number, contacts, location, photos, payment details, or advertising identifiers, and we do not sell any data.
     </p>
 
     <h2>2. Online Matches</h2>
     <p>
-      You can play online against a friend, using a 4-character room code, or against a random opponent.
-      In both cases the game opens a temporary encrypted WebSocket (<code>wss://</code>) connection through a Cloudflare Workers relay solely to pair the two devices and to forward real-time ragdoll physics states, control inputs, and taunts between them.
-      Taunts are picked from a short fixed list, so players cannot send each other their own text, voice, or pictures, and neither player is shown who the other one is.
-      This traffic is held in memory only for the duration of the match, is discarded when a player disconnects, and is not logged or permanently stored.
+      You can play online with up to five friends in a room with a 4-character code, or against a random opponent.
+      In both cases the game opens a temporary encrypted WebSocket (<code>wss://</code>) connection to a Cloudflare Workers relay solely to bring the devices together and to exchange real-time ragdoll physics states, control inputs, and taunts between them.
+      To make matches faster, the device that runs the match then tries to connect to each of the others directly over an encrypted WebRTC connection, using a Cloudflare STUN server to find out how they can be reached.
+      As with any direct connection, both devices then receive each other's IP address, including when you play against a random opponent.
+      The game does not show or store that address.
+      If a direct connection is not possible, the relay forwards the match instead.
+      Taunts are picked from a short fixed list, so players cannot send each other messages, voice, or pictures of their own.
+      Random opponents are not told anything about each other, not even the name you play under.
+      Match traffic is held in memory only for the duration of the match, is discarded when a player disconnects, and is not logged or permanently stored.
       Cloudflare processes basic network connection metadata required to route traffic under
       <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">Cloudflare's Privacy Policy</a>.
     </p>
 
-    <h2>3. Device Sensors and Local Data</h2>
+    <p>
+      On Android you can also play with people on the same Wi-Fi network or hotspot. These matches do not use our relay or the internet.
+      While you host such a room, other devices on that network can see the name you play under and your device's local address.
+      Traffic stays on that network and is not encrypted by the game.
+    </p>
+
+    <h2>3. Friends, Names, and Invites</h2>
+    <p>
+      In a room with friends, everyone sees the name you typed into the game, which can be anything and is up to 12 characters long, and a random identifier the game made up for your device.
+      Your list of friends (their names and identifiers) is kept on your device, and on our relay only if you sign in with Google (section 4).
+      You can remove a friend at any time.
+    </p>
+    <p>
+      So that friends can find you by your friend code and send you friend requests, our Cloudflare relay stores your random identifier and the name you play under from the first time you open the game online.
+      Anyone who types your friend code sees that name. This is kept without a time limit, whether or not you have an account.
+      To have it deleted, write to us with your friend code. The game stores it again if you open it after that.
+    </p>
+    <p>
+      A friend request, the answer to one, or the news that someone took a request back or removed you as a friend is stored on the relay until your game has received and handled it.
+      It contains the sender's random identifier and name, a random key that allows invites between the two of you, and the time it was sent. Only the latest one from each player is kept.
+      Those that are never handled are no longer delivered after 30 days, and are deleted the next time something in that player's mailbox changes.
+    </p>
+    <p>
+      While the game is open, it stays connected to the relay so that friend requests and invites can reach you.
+      Anyone who has been in a room with you can find out through your identifier whether your game is open at that moment, but only friends you accepted can show you an invite.
+      Invites are passed on at once and are not stored.
+    </p>
+
+    <h2>4. Signing In with Google</h2>
+    <p>
+      Signing in is optional. It keeps a copy of your game so that you can carry on as the same player on another phone.
+      Google asks you to confirm and then gives the game a sign-in token, which contains your Google account number and basic profile details such as your name, email address, and picture.
+      Our relay uses the token once to check that it is really you, and does not store it or any of those details.
+      From your Google account number it calculates a code that cannot simply be turned back into the number, and stores your copy under that code.
+      Your email address is kept only on your device, to show you which account is signed in.
+    </p>
+    <p>
+      The copy contains the name you play under, the random secret that makes you the same player on a new phone, your friends, the friend requests you have sent, and your level.
+      Other players are never told that you signed in, or with which account.
+      It is stored by Cloudflare for as long as you have the account.
+    </p>
+    <p>
+      You can delete the account and this copy at any time in the game under Settings, or without the game on our
+      <a href="https://ragdoll-duel-relay.hussrun.workers.dev/account/delete">account deletion page</a>.
+      It is deleted at once and cannot be brought back. The game on your phone keeps working as before, so what section 3 describes stays stored.
+      How Google handles your sign-in is explained in
+      <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google's Privacy Policy</a>.
+    </p>
+
+    <h2>5. Device Sensors and Local Data</h2>
     <p>
       Motion and tilt sensor readings are processed locally on your device solely to move your character during gameplay and are never transmitted or saved.
       Any basic local preferences (such as tilt sensitivity) remain on your device until you clear the app's data or uninstall Slap Wars.
     </p>
 
-    <h2>4. Children's Privacy</h2>
+    <h2>6. Children's Privacy</h2>
     <p>
       Slap Wars is not directed at children under 13 (or the applicable age of digital consent in your region) and does not knowingly collect personal information from children.
       If you believe personal information has been inadvertently provided, please contact us so we can address it promptly.
     </p>
 
-    <h2>5. Changes to This Policy</h2>
+    <h2>7. Changes to This Policy</h2>
     <p>
       We may update this Privacy Policy as the game evolves.
       Any updates will be posted on this page with an updated effective date.
     </p>
 
-    <h2>6. Contact Us</h2>
+    <h2>8. Contact Us</h2>
     <p>
       If you have questions about this Privacy Policy, contact:
       <a href="mailto:colonistx@gmail.com">colonistx@gmail.com</a>
